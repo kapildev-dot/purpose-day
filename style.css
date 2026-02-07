@@ -1,0 +1,250 @@
+/* Fully Mobile-Responsive Romantic Warm Red Theme with Cursive */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Dancing Script', cursive, system-ui, -apple-system, sans-serif; /* Better mobile fallback */
+  min-height: 100vh;
+  background: linear-gradient(135deg, #8B0000, #c8102e, #ff4040, #ff6b81);
+  color: #fff5f0;
+  overflow-x: hidden;
+  position: relative;
+  font-size: clamp(1.05rem, 4.2vw, 1.35rem); /* Safe body size everywhere */
+  line-height: 1.7; /* Extra breathing room for cursive */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 40% 30%, rgba(255, 69, 0, 0.12), transparent 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+#screens {
+  position: relative;
+  min-height: 100vh;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 5vw 6vw; /* Responsive padding */
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Floating hearts - scale with viewport */
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.floating-hearts span {
+  position: absolute;
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+  color: rgba(255, 105, 180, 0.8);
+  text-shadow: 0 0 12px #ff1493;
+  animation: float-heart 22s linear infinite;
+}
+
+.floating-hearts span:nth-child(odd) { animation-duration: 19s; animation-delay: -6s; }
+.floating-hearts span:nth-child(3n) { opacity: 0.7; }
+
+@keyframes float-heart {
+  0%   { transform: translateY(130vh) translateX(-15vw) rotate(0deg); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(-50vh) translateX(35vw) rotate(900deg); opacity: 0; }
+}
+
+/* Falling petals */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petals::before,
+.petals::after {
+  content: "🌹 🌸 ❤️";
+  position: absolute;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: #ff9999;
+  opacity: 0.75;
+  animation: fall-petal 26s linear infinite;
+}
+
+.petals::after {
+  content: "🌺 💕 🌷";
+  animation-delay: -13s;
+  animation-duration: 30s;
+}
+
+@keyframes fall-petal {
+  0%   { transform: translateY(-15vh) rotate(0deg) translateX(0); }
+  100% { transform: translateY(130vh) rotate(1200deg) translateX(50vw); }
+}
+
+/* Headings - fluid size, better spacing for cursive */
+h1, h2, h3 {
+  font-family: 'Great Vibes', cursive, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 4.5rem); /* Never too small/big */
+  color: #fffaf0;
+  text-shadow: 0 3px 15px rgba(139, 0, 0, 0.8), 0 0 20px rgba(255, 105, 180, 0.6);
+  letter-spacing: 0.8px;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  max-width: 95%;
+}
+
+/* Body text / shayari / typing - readable cursive */
+p, .shayari, .typing {
+  font-family: 'Dancing Script', cursive, system-ui, sans-serif;
+  font-size: clamp(1.15rem, 4.8vw, 1.65rem);
+  line-height: 1.75; /* Crucial for cursive legibility */
+  letter-spacing: 0.3px;
+  color: #ffe4e1;
+  max-width: 90vw;
+  margin: 1rem auto;
+  text-shadow: 0 1px 8px rgba(199, 21, 133, 0.5);
+}
+
+.shayari {
+  font-size: clamp(1.2rem, 5vw, 1.75rem);
+  color: #ffd1dc;
+}
+
+/* Typing */
+.typing {
+  font-size: clamp(1.25rem, 5.2vw, 1.8rem);
+  border-right: 4px solid #ff9999;
+  white-space: pre-wrap;
+  overflow: hidden;
+  padding: 0 0.3rem;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Images - safe scaling */
+img {
+  max-width: 92vw;
+  max-height: 48vh;
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(139, 0, 0, 0.5);
+  border: 3px solid rgba(255, 182, 193, 0.4);
+  margin: 1.5rem auto;
+}
+
+/* Buttons - bigger touch targets, fluid */
+.big-btn, .yes-btn, .think-btn, .share-btn {
+  font-family: 'Alex Brush', cursive, sans-serif;
+  font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+  padding: clamp(14px, 4.5vw, 18px) clamp(28px, 7vw, 40px);
+  margin: 1rem 0.8rem;
+  border: none;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 8px 25px rgba(178, 34, 34, 0.6);
+  min-width: clamp(220px, 70vw, 280px);
+  min-height: 52px; /* Good tap target */
+  background: linear-gradient(45deg, #c8102e, #ff4040);
+  color: white;
+}
+
+.yes-btn:hover, .think-btn:hover, .share-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 40px rgba(220, 20, 60, 0.7);
+  background: linear-gradient(45deg, #ff3366, #ff6b81);
+}
+
+.no-btn, .still-no {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(45deg, #483d8b, #6a5acd);
+  min-width: clamp(200px, 65vw, 260px);
+}
+
+.no-btn:hover, .still-no:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(45deg, #5a4fc4, #8470ff);
+}
+
+/* Heartbeat - scale down on mobile */
+.heartbeat {
+  font-family: 'Love Light', cursive;
+  font-size: clamp(5.5rem, 20vw, 9rem);
+  animation: warm-beat 1.4s infinite ease-in-out;
+  text-shadow: 0 0 25px #ff1493;
+  margin-bottom: 1.5rem;
+}
+
+@keyframes warm-beat {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.28); }
+}
+
+/* Permanent footer */
+.permanent-shayari {
+  position: fixed;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Great Vibes', cursive, Georgia, serif;
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  color: #fff0f5;
+  opacity: 0.9;
+  padding: 0 6vw;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 1px 10px rgba(139,0,0,0.5);
+}
+
+/* Extra safety for very small phones */
+@media (max-width: 400px) {
+  body {
+    font-size: clamp(1rem, 4.8vw, 1.2rem);
+  }
+  h1, h2, h3 {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+    letter-spacing: 0.5px;
+  }
+  p, .shayari {
+    font-size: clamp(1.05rem, 5.2vw, 1.4rem);
+    line-height: 1.8;
+  }
+  .big-btn, .yes-btn, .no-btn {
+    min-width: 85%;
+    padding: 14px 20px;
+    font-size: clamp(1.1rem, 5vw, 1.3rem);
+  }
+  img {
+    max-height: 45vh;
+  }
+  .heartbeat {
+    font-size: clamp(4.5rem, 22vw, 7rem);
+  }
+}

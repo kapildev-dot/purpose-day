@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Propose Day 💍❤️ – Dil Se</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<div id="screens">
+
+  <!-- 0. Entry -->
+  <div id="screen-0" class="screen active">
+    <div class="content">
+      <h2>Kisi ne tumhare liye kuch dil se bheja hai… 💌</h2>
+      <button class="big-btn" id="open-surprise">Open Surprise</button>
+    </div>
+  </div>
+
+  <!-- 1. Intro -->
+  <div id="screen-1" class="screen">
+    <div class="floating-hearts"></div>
+    <div class="content">
+      <h1>Happy Propose Day 💍❤️</h1>
+      <p>Shayad aaj koi tumse dil ki baat kehna chahta hai…</p>
+    </div>
+  </div>
+
+  <!-- 2. Typing -->
+  <div id="screen-2" class="screen">
+    <div class="content">
+      <p id="typing-text" class="typing"></p>
+    </div>
+  </div>
+
+  <!-- 3. Proposal -->
+  <div id="screen-3" class="screen">
+    <div class="heartbeat">💓</div>
+    <div class="content">
+      <h2>Will you be mine? 💍</h2>
+      <div class="btn-group">
+        <button class="yes-btn big-btn" id="yes">💖 Accept Proposal</button>
+        <button class="no-btn big-btn" id="no">🙅‍♀️ No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- YES Ending -->
+  <div id="screen-yes" class="screen">
+    <div class="petals"></div>
+    <div class="content">
+      <h1>She said YES 💍❤️</h1>
+      <p>Aaj ka din meri zindagi ka sabse khoobsurat din ban gaya 🥹</p>
+      <p>Happy Propose Day, meri favourite person 💖</p>
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExdHg0eWd1MDlndm02ZmJoeXplbHBkcnA1N3pxeWRpNTF3dTRydW4zYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IzXiddo2twMmdmU8Lv/200.webp" alt="romantic hug / smile"> 
+      <button class="share-btn" id="share">💌 Share this Proposal</button>
+    </div>
+  </div>
+
+  <!-- NO persuasion steps -->
+  <div id="screen-no-1" class="screen">
+    <div class="content">
+      <h3>Ek baar socho… agar tum ha bolo, ye pal yaadgar ban jaayega 🥹❤️</h3>
+       <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExanU1encyZHBxYzFvMTl5aHJ3eXlnd2N2bXllMDA4eXpvNndzdGgyayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/K6WIhJ07gwGkIAQfwN/giphy.webp" alt="cute funny no no gif"> 
+      <button class="think-btn big-btn" id="think1">Soch ke batao 🙈</button>
+    </div>
+  </div>
+
+  <div id="screen-no-2" class="screen">
+    <div class="content">
+      <p class="shayari">
+        Agar tum NO bhi bolo na,<br>
+        toh bhi main muskura ke sun lunga…<br>
+        kyunki jab feelings sachi hoti hain,<br>
+        toh zabardasti nahi hoti ❤️
+      </p>
+      <button class="think-btn big-btn" id="think2">Soch ke batao 🙈</button>
+    </div>
+  </div>
+
+  <div id="screen-no-3" class="screen">
+    <div class="content">
+      <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExc2N3NmJhcDAyODY3azhyemMzdHl1bzEyaGx2MmkzaTliM3dqemI5eiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l3vQZ8ko4l0nvjm2Q/200.webp" alt="soft smile heartwarming gif"> 
+      <p class="shayari">
+        Main tumhe impress nahi,<br>
+        sirf khush dekhna chahta hoon…<br>
+        Agar kabhi dil kahe,<br>
+        toh main yahin hoon 💍❤️
+      </p>
+      <div class="btn-group">
+        <button class="yes-btn big-btn" id="final-yes">💖 Yes</button>
+        <button class="still-no big-btn" id="still-no">🤍 Still No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Respectful No -->
+  <div id="screen-final-no" class="screen">
+    <div class="content">
+      <h2>Koi baat nahi ❤️</h2>
+      <p>Tumhari khushi sabse zaroori hai</p>
+      <p>Happy Propose Day ✨</p>
+      <button class="share-btn" id="share2">💌 Share this Proposal</button>
+    </div>
+  </div>
+
+
+
+<audio id="bgm" loop>
+  <source src="ishqq.mp3" type="audio/mpeg">
+  <!-- romantic bg music link daal dena (free pixabay / bensound etc) -->
+</audio>
+
+
+<script src="script.js"></script>
+</body>
+</html>
